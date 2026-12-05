@@ -29,7 +29,7 @@ jobs:
           cubiomes/quadbase.c cubiomes/util.c cubiomes/finders.c
           -Icubiomes -O3 -fwrapv -lm -o fortress.js
           -s MODULARIZE=1 -s EXPORT_NAME=FortressModule -s WASM=1
-          -s ALLOW_MEMORY_GROWTH=1 -s WASM_BIGINT=1
+          -s ALLOW_MEMORY_GROWTH=1
           -s EXPORTED_FUNCTIONS='["_scanFortresses","_getResultPtr","_getResultLen","_getResultByte","_malloc","_free"]'
           -s EXPORTED_RUNTIME_METHODS='["cwrap"]'
       - name: Assemble site
