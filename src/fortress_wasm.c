@@ -20,6 +20,10 @@ const char *piece_name(int t) {
 }
 int getResultPtr(void) { return (int)(uintptr_t)out; }
 int getResultLen(void) { return out_len; }
+unsigned int getResultByte(int index) {
+  if (index < 0 || index >= out_len) return 0;
+  return (unsigned char)out[index];
+}
 
 int scanFortresses(uint64_t seed, int radiusBlocks) {
   Generator g;
