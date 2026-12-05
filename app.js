@@ -35,7 +35,8 @@ $("scan").addEventListener("click",async()=>{
     if(!Number.isFinite(radius)||radius<1000||radius>2000000)throw new Error("Radius must be between 1,000 and 2,000,000 Nether blocks.");
     status.textContent="Loading world-generation engine…";
     const mod=await loadEngine();status.textContent="Scanning fortress regions and generating piece layouts…";
-    const n=mod._scanFortresses(seed,Math.trunc(radius));
+    const seedLo=Number(seed & 0xffffffffn), seedHi=Number((seed >> 32n) & 0xffffffffn);
+    const n=mod._scanFortresses(seedLo,seedHi,Math.trunc(radius));
     const ptr=mod._getResultPtr(),len=mod._getResultLen();
     const bytes=new Uint8Array(len);
     for(let i=0;i<len;i++) bytes[i]=mod._getResultByte(i);
