@@ -25,7 +25,8 @@ unsigned int getResultByte(int index) {
   return (unsigned char)out[index];
 }
 
-int scanFortresses(uint64_t seed, int radiusBlocks) {
+int scanFortresses(uint32_t seedLo, uint32_t seedHi, int radiusBlocks) {
+  uint64_t seed = ((uint64_t)seedHi << 32) | (uint64_t)seedLo;
   Generator g;
   StructureConfig cfg;
   Piece pieces[512];
