@@ -13,7 +13,7 @@ The workflow fetches Cubiomes and compiles the C analysis binding to WebAssembly
 
 ## Current scope and accuracy
 
-- Targets the 26.2 generation family. Nether Fortress placement and piece layout are generated using Cubiomes' 1.21 Winter Drop generator profile; the 26.2 changes do not alter Nether Fortress generation.
+- The current engine build uses Cubiomes' `MC_1_21_WD` generator profile. This is **not yet verified as equivalent to Minecraft Java 26.2**; treat the output as experimental until version parity is checked against the 26.2 world-generation code.
 - Reports fortress coordinates, piece counts, bridge/corridor/crossing counts, spawner-bridge count, footprint, and a sortable layout score.
 - The score is a heuristic for comparing layouts, **not** a predicted Wither Skeleton spawn rate or a block-level spawn simulation.
 - Confirm candidate fortresses in-game before committing to a farm design.
