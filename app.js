@@ -2,7 +2,7 @@ let engine;
 const $=id=>document.getElementById(id);
 function seedToBigInt(raw){
   const s=raw.trim();
-  if(!/^[+-]?\\d+$/.test(s)) throw new Error("Enter a numeric Minecraft seed.");
+  if(!/^[+-]?\d+$/.test(s)) throw new Error("Enter a numeric Minecraft seed.");
   return BigInt.asUintN(64,BigInt(s));
 }
 async function loadEngine(){
