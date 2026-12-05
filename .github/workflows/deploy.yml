@@ -24,7 +24,7 @@ jobs:
         run: git clone --depth 1 https://github.com/Cubitect/cubiomes.git cubiomes
       - name: Compile fortress engine
         run: |
-          emcc src/fortress_wasm.c cubiomes/biomes.c cubiomes/biomenoise.c cubiomes/generator.c cubiomes/layers.c cubiomes/noise.c cubiomes/quadbase.c cubiomes/structure.c cubiomes/util.c cubiomes/finders.c \
+          emcc src/fortress_wasm.c cubiomes/biomes.c cubiomes/biomenoise.c cubiomes/generator.c cubiomes/layers.c cubiomes/noise.c cubiomes/quadbase.c cubiomes/util.c cubiomes/finders.c \
             -Icubiomes -O3 -o fortress.js \
             -s MODULARIZE=1 -s EXPORT_NAME=FortressModule -s WASM=1 \
             -s ALLOW_MEMORY_GROWTH=1 -s WASM_BIGINT=1 \
