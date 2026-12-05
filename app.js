@@ -37,7 +37,9 @@ $("scan").addEventListener("click",async()=>{
     const mod=await loadEngine();status.textContent="Scanning fortress regions and generating piece layouts…";
     const n=mod._scanFortresses(seed,Math.trunc(radius));
     const ptr=mod._getResultPtr(),len=mod._getResultLen();
-    const raw=new TextDecoder().decode(mod.HEAPU8.subarray(ptr,ptr+len));
+    const bytes=new Uint8Array(len);
+    for(let i=0;i<len;i++) bytes[i]=mod._getResultByte(i);
+    const raw=new TextDecoder().decode(bytes);
     const data=JSON.parse(raw);render(data);
     status.textContent="Finished. Found "+data.fortresses.length+" fortress(es) within "+radius.toLocaleString()+" Nether blocks.";
   }catch(e){status.textContent=e.message||String(e);status.className="status error";}
